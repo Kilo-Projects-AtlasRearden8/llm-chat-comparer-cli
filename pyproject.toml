@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-chat-comparer"
+version = "1.0.0"
+description = "Local-first CLI that compares responses from two OpenAI-compatible LLM endpoints side by side and saves sessions locally."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["llm", "ollama", "cli", "comparison", "local-ai"]
+
+[project.scripts]
+llm-compare = "llm_compare.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

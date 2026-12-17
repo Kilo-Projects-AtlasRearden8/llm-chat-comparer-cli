@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.sessions/
+sessions/
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+.DS_Store

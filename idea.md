@@ -1,0 +1,6 @@
+Problem: People comparing LLM responses (for example, checking whether Ollama's llama3.2 answers a coding question better than a second local model) must open two browser tabs, manually copy-paste the same prompt back and forth, and have no way to save or revisit the session once tabs are closed — tedious and error-prone for non-technical readers learning local AI.
+Who: Beginner local-AI users following Asdale Dynamics guides and The Massive AI Manual who want to compare model outputs side by side without managing cloud accounts or API keys.
+Today: Open two browser tabs, copy-paste prompts manually between them, and lose the comparison when tabs are closed; no saved sessions, no history, no side-by-side view.
+Alternatives: (1) Chatbot Arena / LMSYS-style web leaderboards — require internet and accounts, no local saving, cannot compare your own local Ollama models; (2) manual spreadsheets or docs — tedious, no side-by-side rendering, no session persistence, no offline guarantee.
+Why this wins: One local CLI command with configurable endpoints defaulting to Ollama (no keys), side-by-side terminal output, and auto-saved sessions you can revisit later — beginner-friendly, offline, private.
+VERDICT: BUILD
