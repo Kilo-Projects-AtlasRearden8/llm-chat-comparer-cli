@@ -68,6 +68,50 @@ class SessionStoreTest(unittest.TestCase):
         empty = SessionStore(os.path.join(self.tmpdir, "does-not-exist"))
         self.assertEqual(empty.list_sessions(), [])
 
+    def test_save_avoids_overwriting_same_second(self):
+        first = self.store.save(
+            prompt="one",
+            endpoint_a="http://a/v1",
+            model_a="m",
+            response_a="a",
+            error_a=None,
+            endpoint_b="http://b/v1",
+            model_b="m",
+            response_b="b",
+            error_b=None,
+        )
+        second = self.store.save(
+            prompt="two",
+            endpoint_a="http://a/v1",
+            model_a="m",
+            response_a="c",
+            error_a=None,
+            endpoint_b="http://b/v1",
+            model_b="m",
+            response_b="d",
+            error_b=None,
+        )
+        self.assertNotEqual(first, second)
+        self.assertTrue(os.path.exists(first))
+        self.assertTrue(os.path.exists(second))
+
+    def test_save_creates_directory_when_missing(self):
+        nested = os.path.join(self.tmpdir, "brand-new", "sessions")
+        store = SessionStore(nested)
+        path = store.save(
+            prompt="p",
+            endpoint_a="http://a/v1",
+            model_a="m",
+            response_a="a",
+            error_a=None,
+            endpoint_b="http://b/v1",
+            model_b="m",
+            response_b="b",
+            error_b=None,
+        )
+        self.assertTrue(os.path.isdir(nested))
+        self.assertTrue(os.path.exists(path))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,33 +1,57 @@
 # llm-compare
 
-Compare responses from two OpenAI-compatible LLM endpoints side by side,
-saving sessions locally. Default endpoints point at Ollama, so no API keys or
-cloud accounts are required.
+Compare answers from two AI models side by side, and save every comparison
+locally. No API keys, no cloud account, no browser tab juggling.
 
-Built by [Asdale Dynamics, LLC](https://dylanasdale.github.io) — practical,
-local-first tools for the readers of *The Massive AI Manual*.
+Built by [Asdale Dynamics, LLC](https://dylanasdale.github.io) — plain-English,
+step-by-step AI tools for the readers of *The Massive AI Manual*.
 
-## Usage
+## What this does
 
-Install from the folder:
+If you've ever wanted to see whether one local model answers a question better
+than another, you probably opened two browser tabs, copied the same prompt into
+each, and prayed you could remember which answer came from which model once the
+tabs were closed. `llm-compare` removes that hassle.
+
+Run one command, and it sends your prompt to two OpenAI-compatible endpoints
+(default: Ollama running on your own computer), prints both answers side by
+side in your terminal, and saves the whole comparison as a timestamped file you
+can open later. Everything stays on your machine — nothing is uploaded, and no
+API key is ever needed.
+
+## Install
+
+From this folder:
 
 ```bash
 pip install .
 ```
 
-Compare the same prompt on two local Ollama models (defaults):
+That gives you the `llm-compare` command. To install while you're actively
+editing the code, use:
+
+```bash
+pip install -e .
+```
+
+## Usage
+
+### Compare two local Ollama models (the defaults)
 
 ```bash
 llm-compare "Explain version control in one paragraph" --model-a llama3.2 --model-b qwen2.5:3b
 ```
 
-Pipe a prompt from a file:
+Both endpoints default to `http://localhost:11434/v1` (Ollama), so you only
+need to pick the models you want to compare.
+
+### Pipe a prompt from a file
 
 ```bash
 cat my-prompt.txt | llm-compare
 ```
 
-Use custom endpoints and models:
+### Use custom endpoints and models
 
 ```bash
 llm-compare "Summarize this article" \
@@ -35,28 +59,53 @@ llm-compare "Summarize this article" \
   --url-b http://localhost:11434/v1 --model-b codellama:7b
 ```
 
-Save sessions to a different folder:
+### Save sessions to a different folder
 
 ```bash
 llm-compare "..." --sessions-dir ./comparisons
 ```
 
-See all options:
+### See every option
 
 ```bash
 llm-compare --help
 ```
 
-Each run prints both responses side by side in the terminal and saves a
-timestamped JSON session file under `./sessions` (or `--sessions-dir`), so you
-can revisit comparisons later instead of copy-pasting between browser tabs.
+## What you get back
 
-## Tests
+Each run prints both answers in adjacent terminal columns so you can read them
+at the same time, then saves a timestamped JSON file under `./sessions` (or
+whatever folder you passed to `--sessions-dir`). You can open that file later
+to see exactly what was asked and what each model said — no more copy-pasting
+between browser tabs.
 
-Run the offline test suite (no keys, no network, mock endpoints):
+## Run the tests
+
+No API keys and no network needed — the test suite uses mock endpoints:
 
 ```bash
 python3 -m unittest discover -s tests
+```
+
+## Troubleshooting
+
+**`connection refused` or `could not reach endpoint`**
+
+Make sure Ollama (or your other OpenAI-compatible server) is running and
+reachable at the URL you passed with `--url-a` / `--url-b`. The default is
+`http://localhost:11434/v1`.
+
+**`model 'llama3.2' not found`**
+
+Pull the model first, e.g. `ollama pull llama3.2`, or pass a different model
+with `--model-a` / `--model-b`.
+
+**No output and no session saved**
+
+You need to provide a prompt, either as an argument or piped to standard input:
+
+```bash
+llm-compare "your prompt here"
 ```
 
 ## License

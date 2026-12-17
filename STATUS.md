@@ -6,7 +6,8 @@
 sends the same prompt to two OpenAI-compatible LLM endpoints side by side and
 saves each comparison as a timestamped JSON session file. Default endpoints
 point at Ollama (`http://localhost:11434/v1`), so no API keys or cloud
-accounts are required.
+accounts are required. Built for the readers of *The Massive AI Manual* and
+Asdale Dynamics, LLC's beginner-friendly AI audience.
 
 Files:
 - `llm_compare/client.py` — `OpenAICompatibleClient`: POSTs
@@ -17,15 +18,16 @@ Files:
   adjacent terminal columns, wrapping long lines to fit the terminal width.
 - `llm_compare/session.py` — `SessionStore`: saves/loads/list timestamped
   JSON sessions under `./sessions` (configurable with `--sessions-dir`).
+  Same-second saves get a `-1`, `-2`, … suffix so nothing is overwritten.
 - `llm_compare/cli.py` — `llm-compare` CLI: prompt as argument or piped to
   stdin, `--url-a/--url-b`, `--model-a/--model-b`, `--sessions-dir`,
   `--timeout`; errors on one endpoint are reported without failing the run;
   every run saves a session and prints its path.
-- `tests/` — 16 unittest tests with mocked endpoints (no keys, no network):
+- `tests/` — 18 unittest tests with mocked endpoints (no keys, no network):
   `test_client.py`, `test_display.py`, `test_session.py`, `test_cli.py`.
 - `pyproject.toml` — setuptools project with `llm-compare` console script.
-- `README.md` — Usage section with copy-paste commands, test command, credits
-  Asdale Dynamics, LLC.
+- `README.md` — plain-English, step-by-step usage with copy-paste commands,
+  troubleshooting, test command, credits Asdale Dynamics, LLC.
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC.
 - `idea.md` — Step 0 quality-gate verdict (VERDICT: BUILD).
 - `STATUS.md` — this file.
@@ -69,7 +71,7 @@ python3 -m unittest discover -s tests
 
 ## Verification results
 
-- `python3 -m unittest discover -s tests`: 16 tests, all OK (mock endpoints,
+- `python3 -m unittest discover -s tests`: 18 tests, all OK (mock endpoints,
   no API keys, no network).
 - CLI smoke test without an Ollama server: connection errors are reported per
   endpoint, the run still exits 0, and a session JSON is saved.

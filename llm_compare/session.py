@@ -28,6 +28,10 @@ class SessionStore:
     ) -> str:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         path = os.path.join(self.directory, f"{stamp}.json")
+        counter = 1
+        while os.path.exists(path):
+            path = os.path.join(self.directory, f"{stamp}-{counter}.json")
+            counter += 1
         data = {
             "created_at": stamp,
             "prompt": prompt,
